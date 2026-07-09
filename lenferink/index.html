@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Praxis Dr. Lenferink — Umweltmedizin & Ursachenmedizin in Leonberg</title>
+<meta name="description" content="Privatärztliche Praxis für Umweltmedizin und Ursachenmedizin in Leonberg. Dr. Suzanne Lenferink — Fachärztin für Innere Medizin, Naturheilverfahren, Ernährungsmedizin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F2EA;
+    --paper-warm:#EFE9DC;
+    --ink:#1E2A20;
+    --ink-soft:#47543F;
+    --forest:#24402E;
+    --forest-deep:#152820;
+    --sage:#7E9678;
+    --sage-soft:#A9BCA0;
+    --clay:#B4693F;
+    --clay-soft:#C98A62;
+    --line:rgba(30,42,32,.15);
+    --line-light:rgba(246,242,234,.18);
+    --shadow-soft:0 1px 2px rgba(30,42,32,.05),0 8px 24px -8px rgba(36,64,46,.14),0 24px 48px -16px rgba(36,64,46,.10);
+    --ease-spring:cubic-bezier(.22,1,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Karla',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--sage);color:var(--forest-deep)}
+
+  /* ---------- grain overlay ---------- */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:400;letter-spacing:-0.02em}
+
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+  @media(max-width:720px){.wrap{padding:0 22px}}
+
+  .label{
+    font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;
+    color:var(--clay);display:flex;align-items:center;gap:.75rem;
+  }
+  .label::before{content:"";display:block;width:2rem;height:1px;background:var(--clay)}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    transition:background .4s var(--ease-spring), box-shadow .4s var(--ease-spring);
+  }
+  header.scrolled{background:rgba(246,242,234,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 40px;max-width:1400px;margin:0 auto;
+  }
+  .wordmark{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+  .wordmark svg{flex:none}
+  .wordmark-text{line-height:1.25}
+  .wordmark-text b{font-family:'Fraunces',serif;font-weight:600;font-size:1.06rem;letter-spacing:-.01em;display:block}
+  .wordmark-text span{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-soft);font-weight:600}
+  .nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+  .nav-links a{
+    text-decoration:none;color:var(--ink-soft);font-weight:600;font-size:.88rem;
+    position:relative;padding:4px 0;transition:color .25s;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:100%;height:1.5px;background:var(--clay);
+    transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease-spring);
+  }
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+  .nav-links a:focus-visible{outline:2px solid var(--clay);outline-offset:4px;border-radius:2px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--forest);color:var(--paper);text-decoration:none;
+    font-weight:700;font-size:.88rem;padding:12px 24px;border-radius:100px;
+    transition:transform .3s var(--ease-spring),box-shadow .3s,background .3s;
+    box-shadow:0 2px 8px -2px rgba(21,40,32,.35),0 8px 20px -6px rgba(21,40,32,.25);
+  }
+  .btn:hover{transform:translateY(-2px);background:var(--forest-deep);box-shadow:0 4px 12px -2px rgba(21,40,32,.4),0 14px 28px -6px rgba(21,40,32,.3)}
+  .btn:active{transform:translateY(0)}
+  .btn:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+  .btn.light{background:var(--paper);color:var(--forest-deep);box-shadow:0 2px 8px -2px rgba(0,0,0,.25)}
+  .btn.light:hover{background:#fff}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+  .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent;transform:translateY(-2px)}
+  @media(max-width:960px){.nav-links{display:none}.nav{padding:16px 22px}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding:150px 0 90px;overflow:hidden;
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(169,188,160,.4), transparent 60%),
+      radial-gradient(800px 500px at -10% 110%, rgba(201,138,98,.16), transparent 55%),
+      radial-gradient(600px 400px at 50% 120%, rgba(126,150,120,.18), transparent 60%),
+      var(--paper);
+  }
+  .hero-botanical{
+    position:absolute;right:-60px;top:6%;width:520px;opacity:.5;pointer-events:none;
+    color:var(--sage);
+  }
+  @media(max-width:1100px){.hero-botanical{width:380px;opacity:.3}}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:70px;align-items:end;position:relative}
+  @media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:48px}}
+  .hero h1{
+    font-size:clamp(2.6rem,5.2vw,4.3rem);line-height:1.06;font-weight:400;
+    margin:26px 0 28px;color:var(--forest-deep);letter-spacing:-0.03em;
+  }
+  .hero h1 em{font-style:italic;font-weight:300;color:var(--clay);margin-right:.15em}
+  .hero p.lede{font-size:1.14rem;color:var(--ink-soft);max-width:52ch;margin-bottom:38px}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+
+  .hero-panel{
+    background:var(--forest-deep);color:var(--paper);border-radius:20px;
+    padding:34px 32px;box-shadow:var(--shadow-soft);
+    position:relative;overflow:hidden;
+  }
+  .hero-panel::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(400px 240px at 110% -20%, rgba(126,150,120,.35), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-panel h3{font-size:1.05rem;font-weight:500;color:var(--sage-soft);margin-bottom:18px;letter-spacing:0}
+  .hp-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line-light);font-size:.92rem}
+  .hp-row:last-of-type{border-bottom:0}
+  .hp-row span:first-child{color:rgba(246,242,234,.65);font-weight:600}
+  .hp-row span:last-child{font-weight:600;text-align:right}
+  .hp-note{font-size:.8rem;color:rgba(246,242,234,.55);margin-top:14px;line-height:1.5}
+  .hero-panel .btn{margin-top:20px;width:100%;justify-content:center;position:relative}
+
+  /* staged load animation */
+  .stage{opacity:0;transform:translateY(24px);animation:rise .9s var(--ease-spring) forwards}
+  .stage.d1{animation-delay:.08s}.stage.d2{animation-delay:.2s}.stage.d3{animation-delay:.32s}.stage.d4{animation-delay:.44s}.stage.d5{animation-delay:.58s}
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- quote band ---------- */
+  .quote-band{
+    background:var(--forest);color:var(--paper);padding:76px 0;position:relative;overflow:hidden;
+  }
+  .quote-band::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(700px 340px at 15% 120%, rgba(126,150,120,.3), transparent 60%);
+  }
+  .quote-band .wrap{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:start;position:relative}
+  @media(max-width:720px){.quote-band .wrap{grid-template-columns:1fr;gap:20px}}
+  .quote-mark{font-family:'Fraunces',serif;font-size:5.4rem;line-height:.6;color:var(--clay-soft);margin-top:14px}
+  .quote-band blockquote{font-family:'Fraunces',serif;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.35;font-weight:300;letter-spacing:-.01em}
+  .quote-band blockquote em{font-style:italic;color:var(--sage-soft)}
+  .quote-band cite{display:block;font-family:'Karla',sans-serif;font-style:normal;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:rgba(246,242,234,.55);margin-top:22px}
+
+  /* ---------- sections ---------- */
+  section{padding:110px 0}
+  .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:64px}
+  @media(max-width:820px){.sec-head{grid-template-columns:1fr;gap:18px;margin-bottom:44px}}
+  .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.12;color:var(--forest-deep);margin-top:20px;letter-spacing:-.025em}
+  .sec-head p{color:var(--ink-soft);font-size:1.02rem;max-width:46ch}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease-spring),transform .8s var(--ease-spring)}
+  .rv.in{opacity:1;transform:none}
+
+  /* ---------- schwerpunkte ---------- */
+  #schwerpunkte{background:var(--paper)}
+  .svc-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+  @media(max-width:820px){.svc-grid{grid-template-columns:1fr}}
+  .svc{
+    padding:34px 34px 34px 0;border-bottom:1px solid var(--line);
+    display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;
+    position:relative;transition:background .35s;
+  }
+  .svc:nth-child(odd){border-right:1px solid var(--line);padding-right:44px}
+  .svc:nth-child(even){padding-left:44px}
+  @media(max-width:820px){.svc:nth-child(odd){border-right:0;padding-right:0}.svc:nth-child(even){padding-left:0}}
+  .svc-num{
+    font-family:'Fraunces',serif;font-size:.95rem;font-weight:500;color:var(--clay);
+    padding-top:6px;letter-spacing:.02em;
+  }
+  .svc h3{font-size:1.32rem;font-weight:500;color:var(--forest-deep);margin-bottom:8px;letter-spacing:-.015em;transition:color .3s}
+  .svc p{font-size:.94rem;color:var(--ink-soft);line-height:1.65;max-width:44ch}
+  .svc::after{
+    content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--clay);
+    transition:width .5s var(--ease-spring);
+  }
+  .svc:hover::after{width:100%}
+  .svc:hover h3{color:var(--clay)}
+
+  /* ---------- about ---------- */
+  #ueber{background:var(--paper-warm);position:relative;overflow:hidden}
+  #ueber::before{
+    content:"";position:absolute;right:-200px;top:-100px;width:640px;height:640px;border-radius:50%;
+    background:radial-gradient(circle, rgba(169,188,160,.35), transparent 65%);pointer-events:none;
+  }
+  .about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;position:relative}
+  @media(max-width:960px){.about-grid{grid-template-columns:1fr;gap:52px}}
+  .about-left h2{font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.12;color:var(--forest-deep);margin:20px 0 24px;letter-spacing:-.025em}
+  .about-left p{color:var(--ink-soft);margin-bottom:18px}
+  .about-portrait{
+    margin-top:36px;border-radius:18px;overflow:hidden;position:relative;
+    box-shadow:var(--shadow-soft);aspect-ratio:4/4.6;max-width:380px;
+    background:linear-gradient(160deg,var(--sage-soft),var(--forest));
+  }
+  .about-portrait img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-multiply:multiply}
+  .about-portrait::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to top, rgba(21,40,32,.55), transparent 55%);
+  }
+  .about-portrait figcaption{
+    position:absolute;left:22px;bottom:18px;z-index:2;color:var(--paper);
+  }
+  .about-portrait figcaption b{font-family:'Fraunces',serif;font-weight:500;font-size:1.15rem;display:block;letter-spacing:-.01em}
+  .about-portrait figcaption span{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:rgba(246,242,234,.75)}
+
+  .timeline{list-style:none;border-left:1.5px solid var(--sage);margin-left:8px}
+  .timeline li{position:relative;padding:0 0 30px 34px}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{
+    content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;
+    background:var(--paper-warm);border:2.5px solid var(--clay);
+  }
+  .timeline .year{font-family:'Fraunces',serif;font-size:.92rem;font-weight:600;color:var(--clay);display:block;margin-bottom:2px}
+  .timeline b{font-weight:700;color:var(--forest-deep);font-size:1.04rem}
+  .timeline p{font-size:.9rem;color:var(--ink-soft);margin-top:2px}
+  .memberships{margin-top:44px;padding-top:32px;border-top:1px solid var(--line)}
+  .memberships h4{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--ink-soft);margin-bottom:16px}
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    font-size:.82rem;font-weight:600;color:var(--forest);
+    border:1px solid var(--sage);border-radius:100px;padding:7px 16px;background:rgba(169,188,160,.15);
+  }
+
+  /* ---------- team ---------- */
+  #team{background:var(--paper)}
+  .team-row{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+  @media(max-width:960px){.team-row{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.team-row{grid-template-columns:repeat(2,1fr)}}
+  .tm{
+    text-align:center;padding:34px 14px 28px;border-radius:16px;
+    background:var(--paper-warm);border:1px solid transparent;
+    transition:transform .35s var(--ease-spring),box-shadow .35s,border-color .35s;
+  }
+  .tm:hover{transform:translateY(-5px);box-shadow:var(--shadow-soft);border-color:var(--line)}
+  .tm-mono{
+    width:74px;height:74px;border-radius:50%;margin:0 auto 18px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-size:1.4rem;font-weight:500;color:var(--paper);
+    background:linear-gradient(150deg,var(--sage),var(--forest));
+    box-shadow:inset 0 -3px 8px rgba(21,40,32,.25), 0 6px 14px -4px rgba(36,64,46,.3);
+  }
+  .tm:nth-child(2) .tm-mono{background:linear-gradient(150deg,var(--clay-soft),var(--clay))}
+  .tm:nth-child(4) .tm-mono{background:linear-gradient(150deg,var(--clay-soft),var(--clay))}
+  .tm b{display:block;font-weight:700;font-size:.98rem;color:var(--forest-deep)}
+  .tm span{font-size:.78rem;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+
+  /* ---------- hours + contact ---------- */
+  #kontakt{background:var(--forest-deep);color:var(--paper);position:relative;overflow:hidden}
+  #kontakt::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(900px 500px at 90% -10%, rgba(126,150,120,.22), transparent 60%),
+      radial-gradient(700px 400px at -5% 110%, rgba(201,138,98,.14), transparent 55%);
+  }
+  .contact-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:80px;position:relative}
+  @media(max-width:960px){.contact-grid{grid-template-columns:1fr;gap:56px}}
+  #kontakt .label{color:var(--clay-soft)}
+  #kontakt .label::before{background:var(--clay-soft)}
+  #kontakt h2{font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.12;margin:20px 0 26px;letter-spacing:-.025em;color:var(--paper)}
+  #kontakt h2 em{font-style:italic;color:var(--sage-soft);font-weight:300}
+  .contact-list{list-style:none;margin-top:8px}
+  .contact-list li{
+    display:flex;gap:18px;align-items:flex-start;padding:17px 0;border-bottom:1px solid var(--line-light);
+  }
+  .contact-list li:last-child{border-bottom:0}
+  .contact-list svg{flex:none;margin-top:4px;color:var(--sage-soft)}
+  .contact-list b{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:rgba(246,242,234,.5);margin-bottom:2px}
+  .contact-list a{color:var(--paper);text-decoration:none;font-weight:600;border-bottom:1px solid rgba(246,242,234,.25);transition:border-color .25s}
+  .contact-list a:hover{border-color:var(--clay-soft)}
+  .contact-list a:focus-visible{outline:2px solid var(--clay-soft);outline-offset:3px;border-radius:2px}
+  .contact-list span{font-weight:600}
+  .parking{font-size:.85rem;color:rgba(246,242,234,.55);margin-top:22px;display:flex;gap:10px;align-items:flex-start}
+  .parking svg{flex:none;margin-top:3px;color:var(--sage-soft)}
+
+  .hours-card{
+    background:rgba(246,242,234,.06);border:1px solid var(--line-light);border-radius:20px;
+    padding:38px 36px;backdrop-filter:blur(4px);
+  }
+  .hours-card h3{font-size:1.3rem;font-weight:500;margin-bottom:22px;color:var(--paper);letter-spacing:-.01em}
+  .hrow{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line-light);font-size:.95rem}
+  .hrow:last-of-type{border-bottom:0}
+  .hrow .day{font-weight:700;color:rgba(246,242,234,.85)}
+  .hrow .time{font-weight:600;text-align:right;color:var(--sage-soft)}
+  .hrow.closed .time{color:rgba(246,242,234,.35)}
+  .hours-note{
+    margin-top:24px;padding:16px 18px;border-radius:12px;font-size:.85rem;line-height:1.55;
+    background:rgba(201,138,98,.12);border:1px solid rgba(201,138,98,.3);color:rgba(246,242,234,.85);
+  }
+  .hours-note b{color:var(--clay-soft)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--forest-deep);color:rgba(246,242,234,.5);border-top:1px solid var(--line-light);padding:34px 0;font-size:.85rem}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .foot-links{display:flex;gap:26px;list-style:none}
+  .foot-links a{color:rgba(246,242,234,.7);text-decoration:none;font-weight:600;transition:color .25s}
+  .foot-links a:hover{color:var(--paper)}
+  .foot-links a:focus-visible{outline:2px solid var(--clay-soft);outline-offset:3px;border-radius:2px}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <nav class="nav">
+    <a class="wordmark" href="#" aria-label="Praxis Dr. Lenferink — Startseite">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" stroke="#24402E" stroke-width="1.5"/>
+        <path d="M20 31C20 31 20 17 20 13M20 13C20 13 14 15 12 11C10 7 14 6 16 7.5C18.5 9.4 20 13 20 13ZM20 18C20 18 26 19.5 28.5 15.5C31 11.5 26.5 10 24.5 12C22 14.5 20 18 20 18ZM20 24C20 24 14.5 25 12.5 21.5C10.5 18 14.5 17 16.5 18.5C19 20.5 20 24 20 24Z" stroke="#B4693F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="wordmark-text"><b>Praxis Dr. Lenferink</b><span>Umweltmedizin · Leonberg</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#schwerpunkte">Schwerpunkte</a></li>
+      <li><a href="#ueber">Über mich</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#kontakt">Sprechzeiten & Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:071523079430">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      07152 307 94 30
+    </a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <svg class="hero-botanical" viewBox="0 0 400 560" fill="none" aria-hidden="true">
+    <path d="M200 560 C 200 420 190 300 170 180 C 160 120 150 60 155 10" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M170 180 C 130 160 90 165 60 200 C 100 215 150 210 170 180Z" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M180 260 C 230 235 280 245 305 290 C 260 300 205 290 180 260Z" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M188 350 C 145 330 100 340 75 380 C 118 392 165 382 188 350Z" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M195 440 C 245 418 295 430 318 475 C 272 484 218 472 195 440Z" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M160 100 C 120 85 85 95 62 128 C 100 140 140 130 160 100Z" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M158 45 C 195 25 240 30 265 68 C 225 80 180 72 158 45Z" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
+
+  <div class="wrap hero-grid">
+    <div>
+      <p class="label stage d1">Privatärztliche Praxis für Umweltmedizin & Ursachenmedizin</p>
+      <h1 class="stage d2">Nicht das Symptom.<br><em>Die Ursache</em> behandeln.</h1>
+      <p class="lede stage d3">In unserer Praxis in Leonberg nehmen wir uns Zeit, den Ursachen Ihrer Beschwerden auf den Grund zu gehen — mit moderner Diagnostik, klinischer Umweltmedizin und bewährten Naturheilverfahren.</p>
+      <div class="hero-ctas stage d4">
+        <a class="btn" href="tel:071523079430">Termin vereinbaren</a>
+        <a class="btn ghost" href="#schwerpunkte">Unsere Schwerpunkte</a>
+      </div>
+    </div>
+    <aside class="hero-panel stage d5" aria-label="Sprechzeiten Übersicht">
+      <h3 class="serif">Sprechzeiten</h3>
+      <div class="hp-row"><span>Mo & Do</span><span>9–12 · 14:30–17 Uhr</span></div>
+      <div class="hp-row"><span>Di & Mi</span><span>9–12 Uhr</span></div>
+      <div class="hp-row"><span>Fr</span><span>geschlossen</span></div>
+      <p class="hp-note">Privatpatienten und Selbstzahler · Termine nach Vereinbarung</p>
+      <a class="btn light" href="mailto:info@praxis-dr-lenferink.de">E-Mail schreiben</a>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ QUOTE ============ -->
+<section class="quote-band" aria-label="Praxisphilosophie">
+  <div class="wrap">
+    <div class="quote-mark rv" aria-hidden="true">„</div>
+    <div class="rv">
+      <blockquote>Primum non nocere — <em>zuerst nicht schaden.</em> Unsere Medizin sucht die Wurzel der Erkrankung, statt nur ihre Zeichen zu unterdrücken.</blockquote>
+      <cite>Leitgedanke der Praxis</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHWERPUNKTE ============ -->
+<section id="schwerpunkte">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <p class="label">Schwerpunkte</p>
+        <h2>Zehn Wege, Ihre Gesundheit an der Wurzel zu stärken</h2>
+      </div>
+      <p class="rv">Jede Therapie beginnt mit einer gründlichen Anamnese. Aus den Befunden entsteht ein individueller Behandlungsplan — abgestimmt auf Ihre Geschichte, Ihre Belastungen und Ihre Ziele.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc rv"><span class="svc-num">01</span><div><h3>Klinische Umweltmedizin</h3><p>Diagnostik und Therapie umweltbedingter Erkrankungen — von Schadstoffbelastungen bis zu Unverträglichkeiten.</p></div></div>
+      <div class="svc rv"><span class="svc-num">02</span><div><h3>Naturheilverfahren</h3><p>Bewährte naturheilkundliche Methoden, die die Selbstheilungskräfte des Körpers gezielt aktivieren.</p></div></div>
+      <div class="svc rv"><span class="svc-num">03</span><div><h3>Ernährungsmedizin</h3><p>Ernährung als Therapie: individuelle Konzepte bei Stoffwechsel-, Darm- und chronischen Erkrankungen.</p></div></div>
+      <div class="svc rv"><span class="svc-num">04</span><div><h3>Orthomolekulare Medizin</h3><p>Gezielter Ausgleich von Vitalstoffdefiziten mit Vitaminen, Mineralstoffen und Spurenelementen.</p></div></div>
+      <div class="svc rv"><span class="svc-num">05</span><div><h3>Oxyvenierung</h3><p>Intravenöse Sauerstofftherapie zur Förderung der Durchblutung und Entzündungsregulation.</p></div></div>
+      <div class="svc rv"><span class="svc-num">06</span><div><h3>Ozontherapie</h3><p>Medizinisches Ozon zur Aktivierung des Immunsystems und Verbesserung der Zellversorgung.</p></div></div>
+      <div class="svc rv"><span class="svc-num">07</span><div><h3>Hyperbare Sauerstofftherapie</h3><p>HBOT: Sauerstoff unter erhöhtem Druck für Regeneration, Wundheilung und Zellenergie.</p></div></div>
+      <div class="svc rv"><span class="svc-num">08</span><div><h3>Naturidentische Hormontherapie</h3><p>Hormonelle Balance mit körperidentischen Hormonen — individuell dosiert nach Labordiagnostik.</p></div></div>
+      <div class="svc rv"><span class="svc-num">09</span><div><h3>Schwermetallausleitung</h3><p>Kontrollierte Ausleitung von Schwermetallen nach vorheriger, fundierter Belastungsdiagnostik.</p></div></div>
+      <div class="svc rv"><span class="svc-num">10</span><div><h3>Individualisierte Infusionstherapie</h3><p>Maßgeschneiderte Infusionen mit Vitalstoffen — abgestimmt auf Befund und Therapieziel.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÜBER ============ -->
+<section id="ueber">
+  <div class="wrap about-grid">
+    <div class="about-left rv">
+      <p class="label">Über mich</p>
+      <h2>Dr. med. Suzanne Lenferink</h2>
+      <p>Fachärztin für Innere Medizin, approbiert seit 1995. Studium der Humanmedizin an der Ludwig-Maximilians-Universität München und der Eberhard-Karls-Universität Tübingen.</p>
+      <p>Mein Weg führte von der klassischen Inneren Medizin über die Ernährungsmedizin zur klinischen Umweltmedizin — immer mit derselben Frage: <strong>Warum</strong> ist ein Mensch krank geworden, und was braucht er, um wieder gesund zu werden?</p>
+      <figure class="about-portrait">
+        <img src="https://placehold.co/600x700/7E9678/F6F2EA?text=Portrait" alt="Portrait von Dr. med. Suzanne Lenferink" loading="lazy">
+        <figcaption><b>Dr. med. Suzanne Lenferink</b><span>Fachärztin für Innere Medizin</span></figcaption>
+      </figure>
+    </div>
+    <div class="rv">
+      <ul class="timeline">
+        <li><span class="year">2000</span><b>Fachärztin für Innere Medizin</b><p>Facharztanerkennung nach klinischer Weiterbildung</p></li>
+        <li><span class="year">2005</span><b>Akupunktur — Diplom A</b><p>Zusatzqualifikation Traditionelle Chinesische Medizin</p></li>
+        <li><span class="year">2011</span><b>Ernährungsmedizin DAEM/DGEM</b><p>Curriculum der Deutschen Akademie für Ernährungsmedizin</p></li>
+        <li><span class="year">2014</span><b>Psychosomatische Grundversorgung</b><p>Der Mensch als Ganzes — Körper und Psyche im Zusammenspiel</p></li>
+        <li><span class="year">2019</span><b>Naturheilverfahren</b><p>Zusatzbezeichnung der Landesärztekammer</p></li>
+        <li><span class="year">2021</span><b>Klinische Umweltmedizin</b><p>Zertifizierte Weiterbildung — der heutige Schwerpunkt der Praxis</p></li>
+      </ul>
+      <div class="memberships">
+        <h4>Mitgliedschaften</h4>
+        <div class="chip-row">
+          <span class="chip">Interdisziplinäre Gesellschaft für Umweltmedizin e.V.</span>
+          <span class="chip">Arbeitskreis für Mikrobiologische Therapie e.V.</span>
+          <span class="chip">Ärzteschaft Heilfasten & Ernährung</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <p class="label">Unser Team</p>
+        <h2>Fünf Frauen, die sich um Sie kümmern</h2>
+      </div>
+      <p class="rv">Von der Terminvergabe bis zur Infusionsbetreuung — unser eingespieltes Praxisteam sorgt dafür, dass Sie sich bei uns gut aufgehoben fühlen.</p>
+    </div>
+    <div class="team-row">
+      <div class="tm rv"><div class="tm-mono">RW</div><b>Renate Werner</b><span>Praxisteam</span></div>
+      <div class="tm rv"><div class="tm-mono">GW</div><b>Gudrun Weickinger</b><span>Praxisteam</span></div>
+      <div class="tm rv"><div class="tm-mono">CF</div><b>Carmen Friedrichsen</b><span>Praxisteam</span></div>
+      <div class="tm rv"><div class="tm-mono">RE</div><b>Regina Enzian</b><span>Praxisteam</span></div>
+      <div class="tm rv"><div class="tm-mono">GR</div><b>Gabriele Ruess</b><span>Praxisteam</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section id="kontakt">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <p class="label">Sprechzeiten & Kontakt</p>
+      <h2>Wir nehmen uns Zeit — <em>vereinbaren Sie Ihren Termin.</em></h2>
+      <ul class="contact-list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg>
+          <div><b>Adresse</b><span>Salzburger Straße 10 · 71229 Leonberg</span></div>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2"/></svg>
+          <div><b>Telefon</b><a href="tel:071523079430">07152 307 94 30</a></div>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6v-8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div><b>Fax</b><span>07152 307 94 29</span></div>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="m2 7 10 6 10-6" stroke="currentColor" stroke-width="2"/></svg>
+          <div><b>E-Mail</b><a href="mailto:info@praxis-dr-lenferink.de">info@praxis-dr-lenferink.de</a></div>
+        </li>
+      </ul>
+      <p class="parking">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Bequem parken: Parkhaus Leocenter, wenige Gehminuten von der Praxis entfernt.
+      </p>
+    </div>
+    <div class="rv">
+      <div class="hours-card">
+        <h3 class="serif">Sprechzeiten</h3>
+        <div class="hrow"><span class="day">Montag</span><span class="time">9:00–12:00 · 14:30–17:00</span></div>
+        <div class="hrow"><span class="day">Dienstag</span><span class="time">9:00–12:00</span></div>
+        <div class="hrow"><span class="day">Mittwoch</span><span class="time">9:00–12:00</span></div>
+        <div class="hrow"><span class="day">Donnerstag</span><span class="time">9:00–12:00 · 14:30–17:00</span></div>
+        <div class="hrow closed"><span class="day">Freitag</span><span class="time">geschlossen</span></div>
+        <p class="hours-note"><b>Hinweis:</b> Wir behandeln Privatpatienten und Selbstzahler. Termine ausschließlich nach vorheriger Vereinbarung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Praxis Dr. Lenferink · Salzburger Straße 10 · 71229 Leonberg</span>
+    <ul class="foot-links">
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // header state
+  const hdr = document.getElementById('hdr');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 24), {passive:true});
+
+  // scroll reveals
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.07 + 's';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
